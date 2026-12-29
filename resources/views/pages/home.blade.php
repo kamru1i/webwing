@@ -173,7 +173,7 @@
                   <div class="tp-project-3-content text-center">
                     <span class="tp-project-3-meta">{{ $service->subtitle }}</span>
                     <h4 class="tp-project-3-title-sm">
-                      <a href="{{ route('contact.index', ['service' => $service->slug]) }}">{{ $service->title }}</a>
+                      <a href="{{ route('services.show', $service->slug) }}">{{ $service->title }}</a>
                     </h4>
                     <a class="tp-btn-project-sm" href="{{ route('contact.index', ['service' => $service->slug]) }}">Get Started</a>
                   </div>
