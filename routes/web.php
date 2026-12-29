@@ -3,7 +3,10 @@
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
+use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
+use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\SubscriberController as AdminSubscriberController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\FaqController;
@@ -54,5 +57,9 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::get('/subscribers', [AdminSubscriberController::class, 'index'])->name('subscribers.index');
         Route::get('/subscribers/export', [AdminSubscriberController::class, 'export'])->name('subscribers.export');
         Route::delete('/subscribers/{subscriber}', [AdminSubscriberController::class, 'destroy'])->name('subscribers.destroy');
+
+        Route::resource('services', AdminServiceController::class)->except(['show']);
+        Route::resource('projects', AdminProjectController::class)->except(['show']);
+        Route::resource('faqs', AdminFaqController::class)->except(['show']);
     });
 });
