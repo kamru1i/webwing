@@ -1,26 +1,27 @@
 # Web Wing. — Digital Agency Web Platform (Laravel 13)
 
-A full-stack **Laravel 13** digital agency website upgraded from a legacy static HTML/cPanel client site (`web-wing-html`), engineered to preserve every original **GSAP, ScrollSmoother, ScrollTrigger, SplitText, Swiper, and Three.js/WebGL** animation while adding a modular Blade architecture, Eloquent models, database-driven content, validated CSRF-protected AJAX forms, SEO metadata, automated testing, and serverless deployment on **Vercel** (ready for **Supabase PostgreSQL**).
+A full-stack **Laravel 13** digital agency platform upgraded from a legacy static HTML/cPanel client website (`web-wing-html`). It preserves every original **GSAP, ScrollSmoother, ScrollTrigger, SplitText, Swiper, and Three.js/WebGL** animation while adding a **dynamic Case Studies portfolio**, **deep Service Detail pages**, a full **Agency Admin Dashboard with One-Click Demo Recruiter Login**, CSRF-protected AJAX workflows, **Supabase PostgreSQL** readiness, automated **PHPUnit + GitHub Actions CI**, and live serverless deployment on **Vercel**.
 
 - **Live Demo:** https://webwing-pied.vercel.app
+- **Demo Admin Console:** https://webwing-pied.vercel.app/admin/login *(One-Click Demo Access available)*
 - **Repository:** https://github.com/kamru1i/webwing
-- **Original Legacy HTML Repo:** https://github.com/kamru1i/web-wing-html
+- **Original Legacy HTML Backup Repo:** https://github.com/kamru1i/web-wing-html
 
 ---
 
 ## Key Highlights
 
-- **Preserved Premium Animations:** All original agency motion design — GSAP `ScrollSmoother`, `ScrollTrigger`, `SplitText`, Three.js/WebGL, Swiper carousels, Slick, Magnific Popup, Magic Cursor, Preloader, and `office-work.mp4` parallax video — served cleanly through Laravel's `asset()` helper and Vercel CDN.
-- **Modular Laravel 13 Architecture:** Reusable master layout (`resources/views/layouts/app.blade.php`), centralized brand config (`config/webwing.php`), and shared partials for headers, footers, offcanvas navigation, preloader, magic cursor, and back-to-top controls.
-- **Database-Driven Content (Eloquent + Seeders):** Migrations, models, and idempotent seeders for `services`, `faqs`, `contact_messages`, and `newsletter_subscribers`.
-- **Interactive FAQ Page:** Dynamic Bootstrap 5 accordion backed by the database with live keyword search, category filter pills, and empty-state UX.
-- **Upgraded Contact & Newsletter Workflows:**
-  - Replaced legacy `assets/mail.php` with Laravel `FormRequest` validation, CSRF tokens, rate limiting (`throttle:5,1` / `throttle:10,1`), and honeypot spam protection.
-  - Pre-selects service interest from `/contact?service=<slug>` links across Home & Services pages.
-  - Persists every inquiry with a unique `WW-YYYY-XXXX` reference ID and sends email notifications via `ContactMessageReceived` Mailable when SMTP is configured.
-  - Working AJAX newsletter signup forms in both Home and Inner footers with duplicate handling.
-- **SEO, Accessibility & Error Polish:** Clean `lang="en"` markup, active navigation state, dynamic `<title>` and `<meta name="description">`, canonical URLs, Open Graph/Twitter cards, JSON-LD `Organization` schema, dynamic `/sitemap.xml`, updated `robots.txt`, fixed copy typos, real Google Maps links, and a branded custom `404` page.
-- **Automated Testing & CI:** PHPUnit feature test suite covering all public routes, redirects, sitemap XML, branded 404, contact form validation/honeypot/persistence, and newsletter deduplication — verified automatically via GitHub Actions.
+- **Preserved Agency Motion Design:** GSAP `ScrollSmoother`, `ScrollTrigger`, `SplitText`, Three.js/WebGL, Swiper, Slick, Magnific Popup, Magic Cursor, Preloader, and `office-work.mp4` parallax video served directly via Vercel CDN.
+- **Dynamic Case Studies & Portfolio (`/projects`, `/projects/{slug}`):** Filterable portfolio with live search, category pills, quantified impact metrics, challenge/solution breakdowns, tech stacks, galleries, and related work.
+- **Service Detail Pages (`/services/{slug}`):** Dedicated capability pages with deliverables, 4-step delivery process, tech stack tags, related case studies, and pre-selected quote links.
+- **Agency Admin Dashboard (`/admin`):**
+  - Protected by Laravel Auth + `EnsureAdmin` middleware with a **One-Click Demo Recruiter Login** (`demo@webwing.co.uk`)
+  - KPI analytics overview & recent activity feed
+  - Inquiries inbox with search, status filtering (`new`, `in_review`, `replied`, `archived`), workflow updates & delete
+  - Full CRUD CMS for **Case Studies**, **Services**, and **FAQs**
+  - Newsletter subscriber management & **formula-safe CSV export**
+- **Validated AJAX Contact & Newsletter Workflows:** Replaced legacy `assets/mail.php` with `FormRequest` validation, CSRF tokens, rate limiting (`throttle:5,1` / `throttle:10,1`), honeypot spam protection, unique `WW-YYYY-XXXX` reference IDs, and optional SMTP notifications via `ContactMessageReceived` Mailable.
+- **SEO & Quality Engineering:** Clean `lang="en"` markup, active navigation state, Open Graph/Twitter cards, JSON-LD `Organization` schema, expanded dynamic `/sitemap.xml`, branded `404` page, **Supabase PostgreSQL RLS** schema, **24 automated PHPUnit tests**, and GitHub Actions CI.
 
 ---
 
@@ -30,7 +31,8 @@ A full-stack **Laravel 13** digital agency website upgraded from a legacy static
 | --- | --- |
 | Backend | Laravel 13 (`^13.17`), PHP 8.5 (local & Vercel), PHP 8.4 (CI) |
 | Frontend | Blade Templates, Bootstrap 5, GSAP, Three.js, Swiper, jQuery AJAX |
-| Database | SQLite (local dev & Vercel zero-config fallback), **Supabase PostgreSQL** (`pgsql`) ready |
+| Database | **Supabase PostgreSQL 17** (`pgsql`, RLS enabled) · SQLite local dev & zero-config fallback |
+| Auth & Security | Laravel Session Auth (encrypted cookies on Vercel), `EnsureAdmin` middleware, CSRF, Honeypot, Rate Limiting |
 | Testing & CI | PHPUnit 12, GitHub Actions |
 | Hosting | Vercel (`vercel-php@0.9.0` serverless entrypoint + CDN static assets) |
 
@@ -40,14 +42,22 @@ A full-stack **Laravel 13** digital agency website upgraded from a legacy static
 
 | Method | Path | Description |
 | --- | --- | --- |
-| `GET` | `/` | Home page with hero, gallery slider, dynamic services showcase, parallax video, approach steps, and CTA |
-| `GET` | `/about` | About Us page with parallax hero, smooth-scroll story anchor, collage, and capabilities |
-| `GET` | `/service` | Services page with overview cards and stacked GSAP panels (`/services` 301 redirects here) |
-| `GET` | `/faq` | Dynamic FAQ accordion with live search and category filter pills |
-| `GET` | `/contact` | Project inquiry form with service pre-selection, budget selector, and office info |
-| `POST` | `/contact` | Rate-limited, CSRF-protected AJAX endpoint saving inquiries with `WW-YYYY-XXXX` reference ID |
-| `POST` | `/newsletter/subscribe` | Rate-limited, CSRF-protected AJAX newsletter signup endpoint with duplicate handling |
-| `GET` | `/sitemap.xml` | Dynamic XML sitemap |
+| `GET` | `/` | Home page with hero, gallery slider, dynamic services showcase, parallax video, approach steps & CTA |
+| `GET` | `/about` | About Us page with parallax hero, smooth-scroll story anchor & capabilities |
+| `GET` | `/service` | Services overview with stacked GSAP panels (`/services` 301 redirects here) |
+| `GET` | `/services/{slug}` | Deep Service Detail page (deliverables, workflow, tech stack, related case studies) |
+| `GET` | `/projects` | Filterable Case Studies portfolio with live search & category pills |
+| `GET` | `/projects/{slug}` | Full Case Study breakdown (metrics, challenge, solution, stack, gallery) |
+| `GET` | `/faq` | Dynamic FAQ accordion with live search & category filters |
+| `GET` | `/contact` | Inquiry form with `?service=` pre-selection, budget selector & office details |
+| `POST` | `/contact` | Rate-limited AJAX inquiry submission returning `WW-YYYY-XXXX` reference ID |
+| `POST` | `/newsletter/subscribe` | Rate-limited AJAX newsletter subscription with duplicate handling |
+| `GET` | `/sitemap.xml` | Dynamic XML sitemap including all services & published case studies |
+| `GET/POST` | `/admin/login` | Admin login & One-Click Demo Recruiter Login (`/admin/demo-login`) |
+| `GET` | `/admin` | Protected KPI overview dashboard |
+| `GET/PATCH/DELETE` | `/admin/inquiries` | Inquiry inbox, filter, status workflow & delete |
+| `GET/DELETE` | `/admin/subscribers` | Newsletter subscriber list & `/admin/subscribers/export` CSV download |
+| `CRUD` | `/admin/projects`, `/admin/services`, `/admin/faqs` | Full content management reflected live on public routes |
 
 ---
 
@@ -64,7 +74,7 @@ php artisan migrate --seed
 php artisan serve
 ```
 
-Visit `http://localhost:8000`.
+Visit `http://localhost:8000` (or `http://localhost:8000/admin/login` for the Admin Console).
 
 ### Run Automated Tests
 
@@ -76,39 +86,11 @@ php artisan test
 
 ## Deploying on Vercel with Supabase PostgreSQL
 
-This project deploys directly to Vercel using `vercel.json` (`vercel-php@0.9.0` runtime) and `api/index.php`. Static assets under `public/assets/` (including CSS, JS, fonts, images, and `office-work.mp4`) are routed directly through Vercel's CDN.
+This repository includes a dedicated Supabase PostgreSQL schema (with **Row Level Security** enabled on all tables) and supports both standard Laravel `DB_*` variables and Vercel Marketplace Supabase `POSTGRES_*` variables automatically (with `PDO::ATTR_EMULATE_PREPARES => true` for Supavisor pooler compatibility).
 
-### Recommended Environment Variables
-
-| Variable | Value / Description |
-| --- | --- |
-| `APP_NAME` | `Web Wing` |
-| `APP_KEY` | Output of `php artisan key:generate --show` (set as encrypted secret) |
-| `APP_URL` | `https://webwing-pied.vercel.app` |
-| `DB_CONNECTION` | `pgsql` for Supabase PostgreSQL (defaults to ephemeral `/tmp/database.sqlite` fallback if omitted or `sqlite`) |
-| `DB_HOST` | `aws-0-<region>.pooler.supabase.com` |
-| `DB_PORT` | `5432` |
-| `DB_DATABASE` | `postgres` |
-| `DB_USERNAME` | `postgres.<project-ref>` |
-| `DB_PASSWORD` | Your Supabase database password |
-| `DB_SSLMODE` | `require` |
-| `MAIL_MAILER` | Optional: `smtp` (with `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`) to enable inquiry email notifications |
-
-After connecting Supabase credentials, run migrations and seeders once against the PostgreSQL database:
-
-```bash
-php artisan migrate --seed --force
-```
-
----
-
-## Roadmap (Planned Enhancements)
-
-- Agency Admin Dashboard (`/admin`) with One-Click Demo Login for portfolio reviewers
-- Dynamic Case Studies / Portfolio (`/projects`, `/projects/{slug}`) & Service Detail pages (`/services/{slug}`)
-- Interactive Project Cost & Timeline Estimator (`/estimate`)
-- Client Inquiry Status Tracker (`/track`) using `WW-YYYY-XXXX` reference codes
-- Insights / Blog CMS and Dark/Light theme switcher
+To bind Vercel to your Supabase project (`webwing`, ref `drizpgqjgxuxqxzyttet`, region `us-east-1`):
+1. Connect the Supabase integration in **Vercel Project Settings → Integrations** (or set `DB_CONNECTION=pgsql`, `DB_URL=<session-pooler-uri>`, `DB_SSLMODE=require` in **Environment Variables**).
+2. Redeploy the latest commit — if unset, Vercel falls back seamlessly to auto-seeded `/tmp/database.sqlite` so the demo remains live.
 
 ---
 
