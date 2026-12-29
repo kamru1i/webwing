@@ -1,48 +1,111 @@
-$(function() {
+$(function () {
+	var csrfToken = $('meta[name="csrf-token"]').attr('content');
 
-	// Get the form.
-	var form = $('#contact-form');
+	function extractErrorMessage(xhr, fallback) {
+		var json = xhr.responseJSON;
+		if (json) {
+			if (json.errors) {
+				var firstKey = Object.keys(json.errors)[0];
+				if (firstKey && json.errors[firstKey].length > 0) {
+					return json.errors[firstKey][0];
+				}
+			}
+			if (json.message) {
+				return json.message;
+			}
+		}
+		return fallback;
+	}
 
-	// Get the messages div.
-	var formMessages = $('.ajax-response');
+	// Contact Inquiry Form
+	var contactForm = $('#contact-form');
+	if (contactForm.length) {
+		var contactMessages = contactForm.find('.ajax-response');
 
-	// Set up an event listener for the contact form.
-	$(form).submit(function(e) {
-		// Stop the browser from submitting the form.
+		contactForm.on('submit', function (e) {
+			e.preventDefault();
+
+			var submitBtn = contactForm.find('button[type="submit"]');
+			var originalText = submitBtn.data('original-text') || submitBtn.text();
+			submitBtn.data('original-text', originalText);
+			submitBtn.prop('disabled', true).text(submitBtn.data('loading-text') || 'Sending...');
+
+			contactForm.find('.field-error.js-error').remove();
+			contactMessages.removeClass('success error').text('');
+
+			$.ajax({
+				type: 'POST',
+				url: contactForm.attr('action'),
+				data: contactForm.serialize(),
+				headers: {
+					'X-CSRF-TOKEN': csrfToken,
+					'Accept': 'application/json'
+				}
+			})
+				.done(function (response) {
+					contactMessages.removeClass('error').addClass('success').text(response.message || 'Thank you! Your message has been sent.');
+					contactForm[0].reset();
+					if ($.fn.niceSelect) {
+						contactForm.find('select').niceSelect('update');
+					}
+				})
+				.fail(function (xhr) {
+					var json = xhr.responseJSON;
+					if (json && json.errors) {
+						Object.keys(json.errors).forEach(function (field) {
+							var input = contactForm.find('[name="' + field + '"]');
+							if (input.length) {
+								input.closest('.cn-contactform-input').append(
+									$('<span class="field-error js-error"></span>').text(json.errors[field][0])
+								);
+							}
+						});
+					}
+					contactMessages
+						.removeClass('success')
+						.addClass('error')
+						.text(extractErrorMessage(xhr, 'Oops! Something went wrong. Please check your details and try again.'));
+				})
+				.always(function () {
+					submitBtn.prop('disabled', false).text(originalText);
+				});
+		});
+	}
+
+	// Newsletter Subscription Forms (Home & Inner Footers)
+	$('.js-newsletter-form').on('submit', function (e) {
 		e.preventDefault();
 
-		// Serialize the form data.
-		var formData = $(form).serialize();
+		var form = $(this);
+		var feedback = form.find('.newsletter-feedback');
+		var submitBtn = form.find('button[type="submit"]');
 
-		// Submit the form using AJAX.
+		submitBtn.prop('disabled', true);
+		feedback.removeClass('success error').text('Subscribing...');
+
 		$.ajax({
 			type: 'POST',
-			url: $(form).attr('action'),
-			data: formData
-		})
-		.done(function(response) {
-			// Make sure that the formMessages div has the 'success' class.
-			$(formMessages).removeClass('error');
-			$(formMessages).addClass('success');
-
-			// Set the message text.
-			$(formMessages).text(response);
-
-			// Clear the form.
-			$('#contact-form input,#contact-form textarea').val('');
-		})
-		.fail(function(data) {
-			// Make sure that the formMessages div has the 'error' class.
-			$(formMessages).removeClass('success');
-			$(formMessages).addClass('error');
-
-			// Set the message text.
-			if (data.responseText !== '') {
-				$(formMessages).text(data.responseText);
-			} else {
-				$(formMessages).text('Oops! An error occured and your message could not be sent.');
+			url: form.attr('action'),
+			data: form.serialize(),
+			headers: {
+				'X-CSRF-TOKEN': csrfToken,
+				'Accept': 'application/json'
 			}
-		});
+		})
+			.done(function (response) {
+				feedback.removeClass('error').addClass('success').text(response.message || 'Subscribed! Thank you.');
+				if (!response.already_subscribed) {
+					form.find('input[name="email"]').val('');
+				}
+			})
+			.fail(function (xhr) {
+				feedback
+					.removeClass('success')
+					.addClass('error')
+					.text(extractErrorMessage(xhr, 'Please enter a valid email address and try again.'));
+			})
+			.always(function () {
+				submitBtn.prop('disabled', false);
+			});
 	});
-
 });
