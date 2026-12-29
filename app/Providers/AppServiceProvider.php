@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Support\VercelBootstrap;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
@@ -22,6 +23,10 @@ class AppServiceProvider extends ServiceProvider
     {
         if (app()->environment('production') || request()->header('X-Forwarded-Proto') === 'https') {
             URL::forceScheme('https');
+        }
+
+        if (! app()->runningInConsole() && VercelBootstrap::isVercel()) {
+            VercelBootstrap::ensureDatabaseReady();
         }
     }
 }
