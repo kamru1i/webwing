@@ -43,9 +43,10 @@ final class VercelBootstrap
             }
         }
 
-        $connection = getenv('DB_CONNECTION') ?: ($_ENV['DB_CONNECTION'] ?? ($_SERVER['DB_CONNECTION'] ?? 'sqlite'));
+        $postgresUrl = getenv('POSTGRES_URL') ?: ($_ENV['POSTGRES_URL'] ?? ($_SERVER['POSTGRES_URL'] ?? ''));
+        $connection = getenv('DB_CONNECTION') ?: ($_ENV['DB_CONNECTION'] ?? ($_SERVER['DB_CONNECTION'] ?? ($postgresUrl !== '' ? 'pgsql' : 'sqlite')));
 
-        if ($connection === 'sqlite') {
+        if ($connection === 'sqlite' && $postgresUrl === '') {
             $sqlitePath = '/tmp/database.sqlite';
 
             if (! file_exists($sqlitePath)) {
@@ -73,7 +74,7 @@ final class VercelBootstrap
         }
 
         try {
-            if (! Schema::hasTable('migrations') || ! Schema::hasTable('services')) {
+            if (! Schema::hasTable('migrations') || ! Schema::hasTable('services') || ! Schema::hasTable('projects')) {
                 Artisan::call('migrate', ['--force' => true]);
                 Artisan::call('db:seed', ['--force' => true]);
             }
