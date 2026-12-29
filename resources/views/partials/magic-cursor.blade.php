@@ -1,0 +1,5 @@
+<!-- Begin magic cursor -->
+<div id="magic-cursor">
+  <div id="ball"></div>
+</div>
+<!-- End magic cursor -->

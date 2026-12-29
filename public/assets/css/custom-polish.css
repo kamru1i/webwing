@@ -1,0 +1,225 @@
+/* Web Wing Laravel Polish & Interactive UI Enhancements */
+
+/* Active navigation state */
+.tp-main-menu-content ul li.active > a {
+  opacity: 1;
+  font-weight: 600;
+  position: relative;
+}
+
+.tp-main-menu-content ul li.active > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 2px;
+}
+
+/* AJAX form & newsletter feedback */
+.ajax-response {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-top: 14px;
+  transition: opacity 0.25s ease;
+}
+
+.ajax-response.success {
+  color: #5eead4;
+}
+
+.ajax-response.error {
+  color: #fca5a5;
+}
+
+.newsletter-feedback {
+  font-size: 13px;
+  line-height: 1.45;
+  margin-top: 10px;
+  min-height: 18px;
+}
+
+.newsletter-feedback.success {
+  color: #5eead4;
+}
+
+.newsletter-feedback.error {
+  color: #fca5a5;
+}
+
+/* Honeypot trap (visually hidden for real visitors) */
+.ww-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Dark contact form select + nice-select compatibility */
+.cn-contactform-input select,
+.cn-contactform-input .nice-select {
+  width: 100%;
+  height: 54px;
+  line-height: 52px;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0;
+  color: #fff;
+  font-size: 16px;
+  padding-left: 0;
+  padding-right: 28px;
+  float: none;
+}
+
+.cn-contactform-input .nice-select::after {
+  border-bottom-color: rgba(255, 255, 255, 0.7);
+  border-right-color: rgba(255, 255, 255, 0.7);
+  right: 8px;
+}
+
+.cn-contactform-input .nice-select .list {
+  width: 100%;
+  background-color: #1e1e20;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  margin-top: 6px;
+}
+
+.cn-contactform-input .nice-select .option {
+  color: #e5e7eb;
+  font-size: 15px;
+  line-height: 40px;
+  min-height: 40px;
+}
+
+.cn-contactform-input .nice-select .option:hover,
+.cn-contactform-input .nice-select .option.focus,
+.cn-contactform-input .nice-select .option.selected.focus {
+  background-color: #2f2f33;
+  color: #fff;
+}
+
+.cn-contactform-input .field-error {
+  display: block;
+  color: #fca5a5;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.cn-contactform-btn button[disabled],
+.js-newsletter-form button[disabled] {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* FAQ search & category filters */
+.ww-faq-controls {
+  margin-bottom: 36px;
+}
+
+.ww-faq-search-wrap {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.ww-faq-search-wrap i {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7280;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.ww-faq-search-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 20px 0 46px;
+  border: 1px solid rgba(25, 25, 26, 0.18);
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #19191a;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ww-faq-search-input:focus {
+  border-color: #19191a;
+  box-shadow: 0 0 0 3px rgba(25, 25, 26, 0.08);
+}
+
+.ww-faq-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ww-faq-filter-btn {
+  border: 1px solid rgba(25, 25, 26, 0.18);
+  background: transparent;
+  color: #19191a;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ww-faq-filter-btn:hover,
+.ww-faq-filter-btn.is-active {
+  background: #19191a;
+  border-color: #19191a;
+  color: #fff;
+}
+
+.ww-faq-empty {
+  padding: 36px 24px;
+  border: 1px dashed rgba(25, 25, 26, 0.22);
+  border-radius: 12px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.ww-faq-empty p {
+  margin-bottom: 0;
+  color: #4b5563;
+}
+
+/* Branded 404 Error Page */
+.ww-error-area {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  padding: 160px 0 110px;
+}
+
+.ww-error-thumb img {
+  max-width: 340px;
+  width: 100%;
+  height: auto;
+  margin-bottom: 32px;
+}
+
+.ww-error-title {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: #19191a;
+}
+
+.ww-error-text {
+  max-width: 520px;
+  margin: 0 auto 30px;
+  color: #52525b;
+  font-size: 17px;
+  line-height: 1.65;
+}
