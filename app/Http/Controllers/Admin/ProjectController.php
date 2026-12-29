@@ -110,7 +110,7 @@ class ProjectController extends Controller
         ]);
 
         return [
-            'service_id' => $validated['service_id'] ?: null,
+            'service_id' => ($validated['service_id'] ?? null) ?: null,
             'title' => $validated['title'],
             'slug' => Str::slug($validated['slug']),
             'category' => $validated['category'],
@@ -123,7 +123,7 @@ class ProjectController extends Controller
             'tech_stack' => $this->parseLines($validated['tech_stack_text'] ?? ''),
             'cover_image' => $validated['cover_image'],
             'gallery_images' => $this->parseLines($validated['gallery_images_text'] ?? ''),
-            'live_url' => $validated['live_url'] ?: null,
+            'live_url' => ($validated['live_url'] ?? null) ?: null,
             'display_order' => (int) ($validated['display_order'] ?? 0),
             'is_featured' => $request->boolean('is_featured'),
             'is_published' => $request->boolean('is_published'),
