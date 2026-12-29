@@ -1,58 +1,117 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Web Wing. — Digital Agency Web Platform (Laravel 13)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A full-stack **Laravel 13** digital agency website upgraded from a legacy static HTML/cPanel client site (`web-wing-html`), engineered to preserve every original **GSAP, ScrollSmoother, ScrollTrigger, SplitText, Swiper, and Three.js/WebGL** animation while adding a modular Blade architecture, Eloquent models, database-driven content, validated CSRF-protected AJAX forms, SEO metadata, automated testing, and serverless deployment on **Vercel** (ready for **Supabase PostgreSQL**).
 
-## About Laravel
+- **Live Demo:** https://webwing-pied.vercel.app
+- **Repository:** https://github.com/kamru1i/webwing
+- **Original Legacy HTML Repo:** https://github.com/kamru1i/web-wing-html
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Key Highlights
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Preserved Premium Animations:** All original agency motion design — GSAP `ScrollSmoother`, `ScrollTrigger`, `SplitText`, Three.js/WebGL, Swiper carousels, Slick, Magnific Popup, Magic Cursor, Preloader, and `office-work.mp4` parallax video — served cleanly through Laravel's `asset()` helper and Vercel CDN.
+- **Modular Laravel 13 Architecture:** Reusable master layout (`resources/views/layouts/app.blade.php`), centralized brand config (`config/webwing.php`), and shared partials for headers, footers, offcanvas navigation, preloader, magic cursor, and back-to-top controls.
+- **Database-Driven Content (Eloquent + Seeders):** Migrations, models, and idempotent seeders for `services`, `faqs`, `contact_messages`, and `newsletter_subscribers`.
+- **Interactive FAQ Page:** Dynamic Bootstrap 5 accordion backed by the database with live keyword search, category filter pills, and empty-state UX.
+- **Upgraded Contact & Newsletter Workflows:**
+  - Replaced legacy `assets/mail.php` with Laravel `FormRequest` validation, CSRF tokens, rate limiting (`throttle:5,1` / `throttle:10,1`), and honeypot spam protection.
+  - Pre-selects service interest from `/contact?service=<slug>` links across Home & Services pages.
+  - Persists every inquiry with a unique `WW-YYYY-XXXX` reference ID and sends email notifications via `ContactMessageReceived` Mailable when SMTP is configured.
+  - Working AJAX newsletter signup forms in both Home and Inner footers with duplicate handling.
+- **SEO, Accessibility & Error Polish:** Clean `lang="en"` markup, active navigation state, dynamic `<title>` and `<meta name="description">`, canonical URLs, Open Graph/Twitter cards, JSON-LD `Organization` schema, dynamic `/sitemap.xml`, updated `robots.txt`, fixed copy typos, real Google Maps links, and a branded custom `404` page.
+- **Automated Testing & CI:** PHPUnit feature test suite covering all public routes, redirects, sitemap XML, branded 404, contact form validation/honeypot/persistence, and newsletter deduplication — verified automatically via GitHub Actions.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Tech Stack
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Layer | Technology |
+| --- | --- |
+| Backend | Laravel 13 (`^13.17`), PHP 8.5 (local & Vercel), PHP 8.4 (CI) |
+| Frontend | Blade Templates, Bootstrap 5, GSAP, Three.js, Swiper, jQuery AJAX |
+| Database | SQLite (local dev & Vercel zero-config fallback), **Supabase PostgreSQL** (`pgsql`) ready |
+| Testing & CI | PHPUnit 12, GitHub Actions |
+| Hosting | Vercel (`vercel-php@0.9.0` serverless entrypoint + CDN static assets) |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Pages & Endpoints
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/` | Home page with hero, gallery slider, dynamic services showcase, parallax video, approach steps, and CTA |
+| `GET` | `/about` | About Us page with parallax hero, smooth-scroll story anchor, collage, and capabilities |
+| `GET` | `/service` | Services page with overview cards and stacked GSAP panels (`/services` 301 redirects here) |
+| `GET` | `/faq` | Dynamic FAQ accordion with live search and category filter pills |
+| `GET` | `/contact` | Project inquiry form with service pre-selection, budget selector, and office info |
+| `POST` | `/contact` | Rate-limited, CSRF-protected AJAX endpoint saving inquiries with `WW-YYYY-XXXX` reference ID |
+| `POST` | `/newsletter/subscribe` | Rate-limited, CSRF-protected AJAX newsletter signup endpoint with duplicate handling |
+| `GET` | `/sitemap.xml` | Dynamic XML sitemap |
+
+---
+
+## Local Setup
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/kamru1i/webwing.git
+cd webwing
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Visit `http://localhost:8000`.
 
-## Contributing
+### Run Automated Tests
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan test
+```
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Deploying on Vercel with Supabase PostgreSQL
 
-## Security Vulnerabilities
+This project deploys directly to Vercel using `vercel.json` (`vercel-php@0.9.0` runtime) and `api/index.php`. Static assets under `public/assets/` (including CSS, JS, fonts, images, and `office-work.mp4`) are routed directly through Vercel's CDN.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Recommended Environment Variables
+
+| Variable | Value / Description |
+| --- | --- |
+| `APP_NAME` | `Web Wing` |
+| `APP_KEY` | Output of `php artisan key:generate --show` (set as encrypted secret) |
+| `APP_URL` | `https://webwing-pied.vercel.app` |
+| `DB_CONNECTION` | `pgsql` for Supabase PostgreSQL (defaults to ephemeral `/tmp/database.sqlite` fallback if omitted or `sqlite`) |
+| `DB_HOST` | `aws-0-<region>.pooler.supabase.com` |
+| `DB_PORT` | `5432` |
+| `DB_DATABASE` | `postgres` |
+| `DB_USERNAME` | `postgres.<project-ref>` |
+| `DB_PASSWORD` | Your Supabase database password |
+| `DB_SSLMODE` | `require` |
+| `MAIL_MAILER` | Optional: `smtp` (with `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`) to enable inquiry email notifications |
+
+After connecting Supabase credentials, run migrations and seeders once against the PostgreSQL database:
+
+```bash
+php artisan migrate --seed --force
+```
+
+---
+
+## Roadmap (Planned Enhancements)
+
+- Agency Admin Dashboard (`/admin`) with One-Click Demo Login for portfolio reviewers
+- Dynamic Case Studies / Portfolio (`/projects`, `/projects/{slug}`) & Service Detail pages (`/services/{slug}`)
+- Interactive Project Cost & Timeline Estimator (`/estimate`)
+- Client Inquiry Status Tracker (`/track`) using `WW-YYYY-XXXX` reference codes
+- Insights / Blog CMS and Dark/Light theme switcher
+
+---
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Developed and maintained by **Kamrul Islam** (`@kamru1i`).
