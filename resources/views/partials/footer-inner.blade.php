@@ -22,6 +22,7 @@
               <ul>
                 <li><a href="{{ route('home') }}">Home</a></li>
                 <li><a href="{{ route('services.index') }}">Services</a></li>
+                <li><a href="{{ route('projects.index') }}">Work &amp; Case Studies</a></li>
                 <li><a href="{{ route('about') }}">About Us</a></li>
                 <li><a href="{{ route('faq') }}">Faq</a></li>
                 <li><a href="{{ route('contact.index') }}">Contact Us</a></li>
@@ -81,6 +82,7 @@
         </div>
         <div class="col-xl-8 col-lg-7">
           <div class="tp-copyright-2-social text-center text-lg-end">
+            <a class="mb-10" href="{{ route('admin.login') }}">Admin Demo</a>
             <a class="mb-10" href="{{ config('webwing.social.linkedin') }}" target="_blank" rel="noopener noreferrer">Linkedin</a>
             <a class="mb-10" href="{{ config('webwing.social.twitter') }}" target="_blank" rel="noopener noreferrer">Twitter</a>
             <a class="mb-10" href="{{ config('webwing.social.instagram') }}" target="_blank" rel="noopener noreferrer">Instagram</a>

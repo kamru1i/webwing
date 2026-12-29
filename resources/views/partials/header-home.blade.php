@@ -26,6 +26,9 @@
                     <li class="{{ request()->routeIs('services.*') ? 'active' : '' }}">
                       <a href="{{ route('services.index') }}">Services</a>
                     </li>
+                    <li class="{{ request()->routeIs('projects.*') ? 'active' : '' }}">
+                      <a href="{{ route('projects.index') }}">Work</a>
+                    </li>
                     <li class="{{ request()->routeIs('about') ? 'active' : '' }}">
                       <a href="{{ route('about') }}">About Us</a>
                     </li>
