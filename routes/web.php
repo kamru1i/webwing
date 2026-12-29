@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\HomeController;
@@ -26,3 +28,20 @@ Route::post('/newsletter/subscribe', [NewsletterController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('newsletter.subscribe');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+
+Route::prefix('admin')->name('admin.')->group(function (): void {
+    Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AdminAuthController::class, 'login'])
+        ->middleware('throttle:10,1')
+        ->name('login.attempt');
+    Route::post('/demo-login', [AdminAuthController::class, 'demoLogin'])
+        ->middleware('throttle:10,1')
+        ->name('demo-login');
+    Route::post('/logout', [AdminAuthController::class, 'logout'])
+        ->middleware('auth')
+        ->name('logout');
+
+    Route::middleware(['auth', 'admin'])->group(function (): void {
+        Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+    });
+});

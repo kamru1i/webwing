@@ -1,0 +1,355 @@
+:root {
+  --ww-sidebar: #111113;
+  --ww-sidebar-hover: #1e1e22;
+  --ww-bg: #f4f4f6;
+  --ww-card: #ffffff;
+  --ww-ink: #19191a;
+  --ww-muted: #6b7280;
+  --ww-border: rgba(25, 25, 26, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.ww-admin-body {
+  margin: 0;
+  background: var(--ww-bg);
+  color: var(--ww-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.ww-admin-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.ww-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--ww-sidebar);
+  color: #e4e4e7;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.ww-sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 18px;
+}
+
+.ww-sidebar-brand img {
+  height: 28px;
+  width: auto;
+}
+
+.ww-demo-badge {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(94, 234, 212, 0.14);
+  color: #5eead4;
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-weight: 700;
+}
+
+.ww-nav-section-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #71717a;
+  padding: 8px 12px 6px;
+  font-weight: 700;
+}
+
+.ww-nav-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.ww-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #d4d4d8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 3px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ww-nav-link-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ww-nav-link i {
+  width: 18px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.ww-nav-link:hover {
+  background: var(--ww-sidebar-hover);
+  color: #fff;
+}
+
+.ww-nav-link.is-active {
+  background: #fff;
+  color: #111113;
+  font-weight: 600;
+}
+
+.ww-nav-link.is-active i {
+  opacity: 1;
+}
+
+.ww-nav-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+}
+
+.ww-sidebar-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ww-user-card {
+  padding: 8px 10px 12px;
+}
+
+.ww-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.ww-user-email {
+  font-size: 12px;
+  color: #a1a1aa;
+  word-break: break-all;
+}
+
+.ww-admin-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ww-topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--ww-border);
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.ww-topbar-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ww-ink);
+}
+
+.ww-content {
+  padding: 28px;
+  max-width: 1380px;
+  width: 100%;
+}
+
+.ww-card {
+  background: var(--ww-card);
+  border: 1px solid var(--ww-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.ww-stat-card {
+  padding: 22px;
+  height: 100%;
+}
+
+.ww-stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ww-muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ww-stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ww-ink);
+  margin-bottom: 6px;
+}
+
+.ww-stat-sub {
+  font-size: 13px;
+  color: var(--ww-muted);
+}
+
+.ww-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.ww-status-new {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.ww-status-in_review {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.ww-status-replied {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.ww-status-archived {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.ww-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ww-muted);
+  font-weight: 600;
+  border-bottom-color: var(--ww-border);
+  white-space: nowrap;
+}
+
+.ww-table td {
+  vertical-align: middle;
+  font-size: 14px;
+  border-bottom-color: var(--ww-border);
+}
+
+.ww-btn-dark {
+  background: #111113;
+  color: #fff;
+  border: 1px solid #111113;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.ww-btn-dark:hover {
+  background: #27272a;
+  color: #fff;
+}
+
+.ww-btn-outline {
+  background: transparent;
+  color: var(--ww-ink);
+  border: 1px solid rgba(25, 25, 26, 0.2);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ww-btn-outline:hover {
+  border-color: var(--ww-ink);
+  color: var(--ww-ink);
+}
+
+.ww-login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top right, #232329 0%, #111113 55%, #09090b 100%);
+  padding: 24px;
+}
+
+.ww-login-card {
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+
+.ww-demo-panel {
+  background: #f4f4f6;
+  border: 1px dashed rgba(25, 25, 26, 0.22);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 991.98px) {
+  .ww-admin-shell {
+    flex-direction: column;
+  }
+
+  .ww-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .ww-content {
+    padding: 18px;
+  }
+
+  .ww-topbar {
+    padding: 14px 18px;
+  }
+}
