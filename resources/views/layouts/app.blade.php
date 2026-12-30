@@ -34,7 +34,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/spacing.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/custom-animation.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/css/custom-polish.css') }}" />
+    <link rel="stylesheet" href="{{ \App\Support\Media::versionedUrl('assets/css/custom-polish.css') }}" />
     @stack('styles')
 
     @php
@@ -92,9 +92,9 @@
 
     <script src="{{ asset('assets/js/swiper-bundle.js') }}"></script>
     <script src="{{ asset('assets/js/nice-select.js') }}"></script>
-    <script src="{{ asset('assets/js/ajax-form.js') }}"></script>
-    <script src="{{ asset('assets/js/main.js') }}"></script>
-    <script src="{{ asset('assets/js/tp-cursor.js') }}"></script>
+    <script src="{{ \App\Support\Media::versionedUrl('assets/js/ajax-form.js') }}"></script>
+    <script src="{{ \App\Support\Media::versionedUrl('assets/js/main.js') }}"></script>
+    <script src="{{ \App\Support\Media::versionedUrl('assets/js/tp-cursor.js') }}"></script>
     @stack('scripts')
   </body>
 </html>

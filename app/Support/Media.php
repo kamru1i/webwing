@@ -10,6 +10,9 @@ final class Media
     /** @var array<string, array{width: int, height: int}|null> */
     private static array $dimensionCache = [];
 
+    /** @var array<string, int> */
+    private static array $mtimeCache = [];
+
     public static function webpPath(string $assetPath): ?string
     {
         $normalized = ltrim($assetPath, '/');
@@ -63,5 +66,20 @@ final class Media
             'width' => (int) $size[0],
             'height' => (int) $size[1],
         ];
+    }
+
+    public static function versionedUrl(string $assetPath): string
+    {
+        $normalized = ltrim($assetPath, '/');
+
+        if (! array_key_exists($normalized, self::$mtimeCache)) {
+            $fullPath = public_path($normalized);
+            self::$mtimeCache[$normalized] = is_file($fullPath) ? (int) filemtime($fullPath) : 0;
+        }
+
+        $url = asset($normalized);
+        $v = self::$mtimeCache[$normalized];
+
+        return $v > 0 ? "{$url}?v={$v}" : $url;
     }
 }

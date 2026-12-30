@@ -9,7 +9,7 @@
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/favicon.png') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/font-awesome-pro.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}" />
+    <link rel="stylesheet" href="{{ \App\Support\Media::versionedUrl('assets/css/admin.css') }}" />
   </head>
   <body class="ww-admin-body">
     @php
