@@ -93,12 +93,25 @@ picture.ww-picture {
   right: 8px;
 }
 
+.cn-contactform-input .nice-select .current {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cn-contactform-input .nice-select.open {
+  position: relative;
+  z-index: 40;
+}
+
 .cn-contactform-input .nice-select .list {
   width: 100%;
   background-color: #1e1e20;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 8px;
   margin-top: 6px;
+  z-index: 50;
 }
 
 .cn-contactform-input .nice-select .option {
