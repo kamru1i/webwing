@@ -46,6 +46,8 @@ class AuthController extends Controller
 
     public function demoLogin(Request $request): RedirectResponse
     {
+        abort_unless(config('webwing.demo_admin_enabled', true), 403, 'Demo access is disabled.');
+
         $demoEmail = (string) config('webwing.demo_admin_email', 'demo@webwing.co.uk');
         $admin = User::query()->where('email', $demoEmail)->where('is_admin', true)->first();
 

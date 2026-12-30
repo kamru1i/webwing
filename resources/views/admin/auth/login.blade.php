@@ -29,21 +29,23 @@
           <div class="alert alert-danger small py-2" role="alert">{{ $errors->first() }}</div>
         @endif
 
-        <div class="ww-demo-panel">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="small fw-bold text-uppercase" style="letter-spacing: 0.06em;">Portfolio Demo Access</span>
-            <span class="badge bg-dark">One-Click</span>
+        @if (config('webwing.demo_admin_enabled', true))
+          <div class="ww-demo-panel">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small fw-bold text-uppercase" style="letter-spacing: 0.06em;">Portfolio Demo Access</span>
+              <span class="badge bg-dark">One-Click</span>
+            </div>
+            <p class="small text-muted mb-3">
+              Reviewing this project? Jump straight in with the demo account (<code>{{ config('webwing.demo_admin_email') }}</code>) to explore analytics, inquiry status workflows, CMS CRUD, and CSV exports.
+            </p>
+            <form action="{{ route('admin.demo-login') }}" method="POST">
+              @csrf
+              <button type="submit" class="ww-btn-dark w-100 justify-content-center py-2">
+                <i class="fa-solid fa-bolt"></i> Enter Demo Admin Dashboard
+              </button>
+            </form>
           </div>
-          <p class="small text-muted mb-3">
-            Reviewing this project? Jump straight in with the demo account (<code>{{ config('webwing.demo_admin_email') }}</code>) to explore analytics, inquiry status workflows, CMS CRUD, and CSV exports.
-          </p>
-          <form action="{{ route('admin.demo-login') }}" method="POST">
-            @csrf
-            <button type="submit" class="ww-btn-dark w-100 justify-content-center py-2">
-              <i class="fa-solid fa-bolt"></i> Enter Demo Admin Dashboard
-            </button>
-          </form>
-        </div>
+        @endif
 
         <form action="{{ route('admin.login.attempt') }}" method="POST">
           @csrf

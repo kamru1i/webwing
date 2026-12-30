@@ -4,6 +4,7 @@
 /.git
 /storage/*.key
 /database/*.sqlite
+/public/assets/scss
 .env
 .env.*
 !.env.example
