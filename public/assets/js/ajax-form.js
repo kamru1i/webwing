@@ -1,117 +1,163 @@
-$(function () {
-	var csrfToken = $('meta[name="csrf-token"]').attr('content');
+document.addEventListener('DOMContentLoaded', () => {
+  const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
 
-	function extractErrorMessage(xhr, fallback) {
-		if (xhr.status === 419) {
-			return 'Your session expired. Please refresh the page and try again.';
-		}
-		if (xhr.status === 429) {
-			return 'Too many requests. Please wait a minute and try again.';
-		}
-		var json = xhr.responseJSON;
-		if (json) {
-			if (json.errors) {
-				var firstKey = Object.keys(json.errors)[0];
-				if (firstKey && json.errors[firstKey].length > 0) {
-					return json.errors[firstKey][0];
-				}
-			}
-			if (json.message) {
-				return json.message;
-			}
-		}
-		return fallback;
-	}
+  function extractErrorMessage(status, json, fallback) {
+    if (status === 419) {
+      return 'Your session expired. Please refresh the page and try again.';
+    }
+    if (status === 429) {
+      return 'Too many requests. Please wait a minute and try again.';
+    }
+    if (json && json.errors) {
+      const firstKey = Object.keys(json.errors)[0];
+      if (firstKey && Array.isArray(json.errors[firstKey]) && json.errors[firstKey].length > 0) {
+        return json.errors[firstKey][0];
+      }
+    }
+    if (json && json.message) {
+      return json.message;
+    }
+    return fallback;
+  }
 
-	// Contact Inquiry Form
-	var contactForm = $('#contact-form');
-	if (contactForm.length) {
-		var contactMessages = contactForm.find('.ajax-response');
+  async function postForm(form) {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: {
+        'X-CSRF-TOKEN': csrfToken,
+        Accept: 'application/json',
+        'X-Requested-With': 'XMLHttpRequest',
+      },
+    });
+    const json = await response.json().catch(() => null);
+    return { ok: response.ok, status: response.status, json };
+  }
 
-		contactForm.on('submit', function (e) {
-			e.preventDefault();
+  // Contact Inquiry Form
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    const contactMessages = contactForm.querySelector('.ajax-response');
 
-			var submitBtn = contactForm.find('button[type="submit"]');
-			var originalText = submitBtn.data('original-text') || submitBtn.text();
-			submitBtn.data('original-text', originalText);
-			submitBtn.prop('disabled', true).text(submitBtn.data('loading-text') || 'Sending...');
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
 
-			contactForm.find('.field-error.js-error').remove();
-			contactMessages.removeClass('success error').text('');
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn?.dataset.originalText || submitBtn?.textContent || 'Send Message';
+      if (submitBtn) {
+        submitBtn.dataset.originalText = originalText;
+        submitBtn.disabled = true;
+        submitBtn.textContent = submitBtn.dataset.loadingText || 'Sending...';
+      }
 
-			$.ajax({
-				type: 'POST',
-				url: contactForm.attr('action'),
-				data: contactForm.serialize(),
-				headers: {
-					'X-CSRF-TOKEN': csrfToken,
-					'Accept': 'application/json'
-				}
-			})
-				.done(function (response) {
-					contactMessages.removeClass('error').addClass('success').text(response.message || 'Thank you! Your message has been sent.');
-					contactForm[0].reset();
-					if ($.fn.niceSelect) {
-						contactForm.find('select').niceSelect('update');
-					}
-				})
-				.fail(function (xhr) {
-					var json = xhr.responseJSON;
-					if (json && json.errors) {
-						Object.keys(json.errors).forEach(function (field) {
-							var input = contactForm.find('[name="' + field + '"]');
-							if (input.length) {
-								input.closest('.cn-contactform-input').append(
-									$('<span class="field-error js-error"></span>').text(json.errors[field][0])
-								);
-							}
-						});
-					}
-					contactMessages
-						.removeClass('success')
-						.addClass('error')
-						.text(extractErrorMessage(xhr, 'Oops! Something went wrong. Please check your details and try again.'));
-				})
-				.always(function () {
-					submitBtn.prop('disabled', false).text(originalText);
-				});
-		});
-	}
+      contactForm.querySelectorAll('.field-error.js-error').forEach((el) => el.remove());
+      if (contactMessages) {
+        contactMessages.classList.remove('success', 'error');
+        contactMessages.textContent = '';
+      }
 
-	// Newsletter Subscription Forms (Home & Inner Footers)
-	$('.js-newsletter-form').on('submit', function (e) {
-		e.preventDefault();
+      try {
+        const result = await postForm(contactForm);
 
-		var form = $(this);
-		var feedback = form.find('.newsletter-feedback');
-		var submitBtn = form.find('button[type="submit"]');
+        if (result.ok) {
+          if (contactMessages) {
+            contactMessages.classList.remove('error');
+            contactMessages.classList.add('success');
+            contactMessages.textContent = (result.json && result.json.message) || 'Thank you! Your message has been sent.';
+          }
+          contactForm.reset();
+          if (window.jQuery && window.jQuery.fn && window.jQuery.fn.niceSelect) {
+            window.jQuery(contactForm).find('select').niceSelect('update');
+          }
+        } else {
+          if (result.json && result.json.errors) {
+            Object.keys(result.json.errors).forEach((field) => {
+              const input = contactForm.querySelector(`[name="${field}"]`);
+              const wrapper = input?.closest('.cn-contactform-input');
+              if (wrapper && Array.isArray(result.json.errors[field]) && result.json.errors[field].length > 0) {
+                const span = document.createElement('span');
+                span.className = 'field-error js-error';
+                span.textContent = result.json.errors[field][0];
+                wrapper.appendChild(span);
+              }
+            });
+          }
+          if (contactMessages) {
+            contactMessages.classList.remove('success');
+            contactMessages.classList.add('error');
+            contactMessages.textContent = extractErrorMessage(
+              result.status,
+              result.json,
+              'Oops! Something went wrong. Please check your details and try again.',
+            );
+          }
+        }
+      } catch (_err) {
+        if (contactMessages) {
+          contactMessages.classList.remove('success');
+          contactMessages.classList.add('error');
+          contactMessages.textContent = 'Network error. Please check your connection and try again.';
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      }
+    });
+  }
 
-		submitBtn.prop('disabled', true);
-		feedback.removeClass('success error').text('Subscribing...');
+  // Newsletter Subscription Forms (Home & Inner Footers)
+  document.querySelectorAll('.js-newsletter-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
 
-		$.ajax({
-			type: 'POST',
-			url: form.attr('action'),
-			data: form.serialize(),
-			headers: {
-				'X-CSRF-TOKEN': csrfToken,
-				'Accept': 'application/json'
-			}
-		})
-			.done(function (response) {
-				feedback.removeClass('error').addClass('success').text(response.message || 'Subscribed! Thank you.');
-				if (!response.already_subscribed) {
-					form.find('input[name="email"]').val('');
-				}
-			})
-			.fail(function (xhr) {
-				feedback
-					.removeClass('success')
-					.addClass('error')
-					.text(extractErrorMessage(xhr, 'Please enter a valid email address and try again.'));
-			})
-			.always(function () {
-				submitBtn.prop('disabled', false);
-			});
-	});
+      const feedback = form.querySelector('.newsletter-feedback');
+      const submitBtn = form.querySelector('button[type="submit"]');
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+      }
+      if (feedback) {
+        feedback.classList.remove('success', 'error');
+        feedback.textContent = 'Subscribing...';
+      }
+
+      try {
+        const result = await postForm(form);
+
+        if (result.ok) {
+          if (feedback) {
+            feedback.classList.remove('error');
+            feedback.classList.add('success');
+            feedback.textContent = (result.json && result.json.message) || 'Subscribed! Thank you.';
+          }
+          if (!(result.json && result.json.already_subscribed)) {
+            const emailInput = form.querySelector('input[name="email"]');
+            if (emailInput) {
+              emailInput.value = '';
+            }
+          }
+        } else if (feedback) {
+          feedback.classList.remove('success');
+          feedback.classList.add('error');
+          feedback.textContent = extractErrorMessage(
+            result.status,
+            result.json,
+            'Please enter a valid email address and try again.',
+          );
+        }
+      } catch (_err) {
+        if (feedback) {
+          feedback.classList.remove('success');
+          feedback.classList.add('error');
+          feedback.textContent = 'Network error. Please try again.';
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+        }
+      }
+    });
+  });
 });

@@ -1,6 +1,6 @@
 
 
-if ($("body").not(".is-mobile").hasClass("tp-magic-cursor")) {
+if ($("body").not(".is-mobile").hasClass("tp-magic-cursor") && $("#ball").length) {
     $(".tp-magnetic-item").wrap('<div class="tp-magnetic-wrap"></div>');
     
     if ($("a.tp-magnetic-item").length) {
@@ -46,7 +46,7 @@ if ($("body").not(".is-mobile").hasClass("tp-magic-cursor")) {
         }
     }
 
-    $(".tp-magnetic-wrap").mousemove(function(e) {
+    $(".tp-magnetic-wrap").on("mousemove", function(e) {
         parallaxCursor(e, this, 2); // magnetic ball = low number is more attractive
         callParallax(e, this);
     });
@@ -64,7 +64,7 @@ if ($("body").not(".is-mobile").hasClass("tp-magic-cursor")) {
             duration: 0.3, 
             x: ((relX - boundingRect.width / 2) / boundingRect.width) * movement,
             y: ((relY - boundingRect.height / 2) / boundingRect.height) * movement,
-            ease: Power2.easeOut
+            ease: "power2.out"
         });
     }
 
@@ -138,7 +138,7 @@ if ($("body").not(".is-mobile").hasClass("tp-magic-cursor")) {
     });
 
     // Show as the mouse moves//
-    $(document).mousemove(function() {
+    $(document).on("mousemove", function() {
         gsap.to("#magic-cursor", {duration: 0.3, autoAlpha: 1 });
     });
 }

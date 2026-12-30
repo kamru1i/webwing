@@ -58,7 +58,7 @@
       <div class="row">
         <div class="col-xl-12">
           <div class="tp-gallery-slider-wrap">
-            <div class="swiper-container tp-gallery-slider-active">
+            <div class="swiper swiper-container tp-gallery-slider-active">
               <div class="swiper-wrapper tp-gallery-titming">
                 @foreach ($galleryImages as $image)
                   <div class="swiper-slide">

@@ -29,10 +29,7 @@
 
     <!-- Theme CSS -->
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/swiper-bundle.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/css/slick.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/css/magnific-popup.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/font-awesome-pro.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/spacing.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/custom-animation.css') }}" />
@@ -82,7 +79,7 @@
       </div>
     </div>
 
-    <!-- Theme & Animation JS (exact load order preserves GSAP ScrollSmoother, ScrollTrigger, SplitText & Three.js) -->
+    <!-- Theme & Animation JS (modernized stack preserving GSAP ScrollSmoother, ScrollTrigger, SplitText & Swiper) -->
     <script src="{{ asset('assets/js/vendor/jquery.js') }}"></script>
     <script src="{{ asset('assets/js/bootstrap-bundle.js') }}"></script>
 
@@ -93,21 +90,9 @@
     <script src="{{ asset('assets/js/gsap-split-text.js') }}"></script>
     <script src="{{ asset('assets/js/chroma.min.js') }}"></script>
 
-    <script src="{{ asset('assets/js/three.js') }}"></script>
-    <script src="{{ asset('assets/js/tween-max.js') }}"></script>
-    <script src="{{ asset('assets/js/scroll-magic.js') }}"></script>
-
-    <script src="{{ asset('assets/js/range-slider.js') }}"></script>
     <script src="{{ asset('assets/js/swiper-bundle.js') }}"></script>
-    <script src="{{ asset('assets/js/slick.js') }}"></script>
-    <script src="{{ asset('assets/js/magnific-popup.js') }}"></script>
     <script src="{{ asset('assets/js/nice-select.js') }}"></script>
-    <script src="{{ asset('assets/js/purecounter.js') }}"></script>
-    <script src="{{ asset('assets/js/beforeafter.js') }}"></script>
-    <script src="{{ asset('assets/js/isotope-pkgd.js') }}"></script>
-    <script src="{{ asset('assets/js/imagesloaded-pkgd.js') }}"></script>
     <script src="{{ asset('assets/js/ajax-form.js') }}"></script>
-    <script src="{{ asset('assets/js/webgl.js') }}"></script>
     <script src="{{ asset('assets/js/main.js') }}"></script>
     <script src="{{ asset('assets/js/tp-cursor.js') }}"></script>
     @stack('scripts')
