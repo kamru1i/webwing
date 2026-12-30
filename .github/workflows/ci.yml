@@ -14,10 +14,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup PHP 8.4
+      - name: Setup PHP 8.5
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           extensions: mbstring, pdo_sqlite, sqlite3, xml, ctype, fileinfo, openssl, bcmath, curl
           coverage: none
 
@@ -29,6 +29,9 @@ jobs:
           cp .env.example .env
           php artisan key:generate
           touch database/database.sqlite
+
+      - name: Check code style (Laravel Pint)
+        run: vendor/bin/pint --test
 
       - name: Run PHPUnit test suite
         run: php artisan test
