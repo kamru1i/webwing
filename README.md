@@ -1,6 +1,6 @@
 # Web Wing. — Digital Agency Web Platform (Laravel 13)
 
-A full-stack **Laravel 13** digital agency platform upgraded from a legacy static HTML/cPanel client website (`web-wing-html`). It preserves every original **GSAP, ScrollSmoother, ScrollTrigger, SplitText, Swiper, and Three.js/WebGL** animation while adding a **dynamic Case Studies portfolio**, **deep Service Detail pages**, a full **Agency Admin Dashboard with One-Click Demo Recruiter Login**, CSRF-protected AJAX workflows, **Supabase PostgreSQL** readiness, automated **PHPUnit + GitHub Actions CI**, and live serverless deployment on **Vercel**.
+A full-stack **Laravel 13** digital agency platform upgraded from a legacy static HTML/cPanel client website (`web-wing-html`). It preserves every active **GSAP 3.15 (`ScrollSmoother`, `ScrollTrigger`, `SplitText`) & Swiper 14** animation while adding **WebP `<x-picture>` lazy loading**, a compressed **lazy-played hero video**, **dynamic Case Studies**, **deep Service Detail pages**, a full **Agency Admin Dashboard with One-Click Demo Recruiter Login**, vanilla **Fetch API** AJAX forms, **Supabase PostgreSQL** readiness, automated **PHPUnit 13 + Laravel Pint + GitHub Actions CI**, and live serverless deployment on **Vercel** with immutable CDN caching.
 
 - **Live Demo:** https://webwing-pied.vercel.app
 - **Demo Admin Console:** https://webwing-pied.vercel.app/admin/login *(One-Click Demo Access available)*
@@ -11,7 +11,7 @@ A full-stack **Laravel 13** digital agency platform upgraded from a legacy stati
 
 ## Key Highlights
 
-- **Preserved Agency Motion Design:** GSAP `ScrollSmoother`, `ScrollTrigger`, `SplitText`, Three.js/WebGL, Swiper, Slick, Magnific Popup, Magic Cursor, Preloader, and `office-work.mp4` parallax video served directly via Vercel CDN.
+- **Modernized Motion & Media Performance:** Upgraded to **jQuery 4.1.0**, **Bootstrap 5.3.9**, **GSAP 3.15.1** (`ScrollSmoother`, `ScrollTrigger`, `SplitText`, `ScrollToPlugin`), **Swiper 14.5**, and **Chroma 2.4.2**, removing **2.4 MB** of dead legacy scripts/CSS (`three.js`, `tween-max.js`, `range-slider.js`, `scroll-magic.js`, etc.). Uses a reusable `<x-picture>` component serving `.webp` companions with intrinsic `width`/`height` and `loading="lazy"`, a compressed **1.3 MB** `office-work.mp4` (**-71.8%**) with WebP poster and `IntersectionObserver` lazy playback, and immutable Vercel CDN caching headers.
 - **Dynamic Case Studies & Portfolio (`/projects`, `/projects/{slug}`):** Filterable portfolio with live search, category pills, quantified impact metrics, challenge/solution breakdowns, tech stacks, galleries, and related work.
 - **Service Detail Pages (`/services/{slug}`):** Dedicated capability pages with deliverables, 4-step delivery process, tech stack tags, related case studies, and pre-selected quote links.
 - **Agency Admin Dashboard (`/admin`):**
@@ -21,7 +21,7 @@ A full-stack **Laravel 13** digital agency platform upgraded from a legacy stati
   - Full CRUD CMS for **Case Studies**, **Services**, and **FAQs**
   - Newsletter subscriber management & **formula-safe CSV export**
 - **Validated AJAX Contact & Newsletter Workflows:** Replaced legacy `assets/mail.php` with `FormRequest` validation, CSRF tokens, rate limiting (`throttle:5,1` / `throttle:10,1`), honeypot spam protection, unique `WW-YYYY-XXXX` reference IDs, and optional SMTP notifications via `ContactMessageReceived` Mailable.
-- **SEO & Quality Engineering:** Clean `lang="en"` markup, active navigation state, Open Graph/Twitter cards, JSON-LD `Organization` schema, expanded dynamic `/sitemap.xml`, branded `404` page, security headers middleware (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`), **Supabase PostgreSQL RLS** schema, **29 automated PHPUnit 13 tests**, Laravel Pint code-style enforcement, and GitHub Actions CI.
+- **SEO & Quality Engineering:** Clean `lang="en"` markup, active navigation state, Open Graph/Twitter cards, JSON-LD `Organization` schema, expanded dynamic `/sitemap.xml`, branded `404` page, security headers middleware (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`), **Supabase PostgreSQL RLS** schema, **31 automated PHPUnit 13 tests**, Laravel Pint code-style enforcement, and GitHub Actions CI.
 
 ---
 
@@ -30,7 +30,7 @@ A full-stack **Laravel 13** digital agency platform upgraded from a legacy stati
 | Layer | Technology |
 | --- | --- |
 | Backend | Laravel 13 (`^13.50`), PHP 8.5 (local, Vercel & CI) |
-| Frontend | Blade Templates, Bootstrap 5, GSAP, Three.js, Swiper, jQuery AJAX (Vite `8.4` / Tailwind `4.3` toolchain) |
+| Frontend | Blade Templates, Bootstrap `5.3.9`, jQuery `4.1.0`, GSAP `3.15.1`, Swiper `14.5`, Vanilla Fetch API (Vite `8.4` / Tailwind `4.3` toolchain) |
 | Database | **Supabase PostgreSQL 17** (`pgsql`, RLS enabled) · SQLite local dev & zero-config fallback |
 | Auth & Security | Laravel Session Auth (encrypted cookies on Vercel), `EnsureAdmin` middleware, `SecurityHeaders` middleware, CSRF, Honeypot, Rate Limiting, `DEMO_ADMIN_ENABLED` toggle |
 | Testing & CI | PHPUnit `13.5`, Laravel Pint, GitHub Actions (PHP 8.5) |

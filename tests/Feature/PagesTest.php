@@ -153,4 +153,31 @@ class PagesTest extends TestCase
         $response->assertSee('Do you offer custom solutions?', false);
         $response->assertSee('What services do you offer?', false);
     }
+
+    public function test_home_page_renders_optimized_webp_media_lazy_video_and_pruned_scripts(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee('<picture class="ww-picture">', false);
+        $response->assertSee('type="image/webp"', false);
+        $response->assertSee('loading="lazy"', false);
+        $response->assertSee('decoding="async"', false);
+        $response->assertSee('office-work-poster.webp', false);
+        $response->assertSee('preload="none"', false);
+        $response->assertDontSee('three.js', false);
+        $response->assertDontSee('tween-max.js', false);
+        $response->assertDontSee('range-slider.js', false);
+        $response->assertDontSee('scroll-magic.js', false);
+    }
+
+    public function test_projects_page_renders_webp_lazy_loaded_cards(): void
+    {
+        $response = $this->get('/projects');
+
+        $response->assertOk();
+        $response->assertSee('<picture class="ww-picture">', false);
+        $response->assertSee('.webp', false);
+        $response->assertSee('loading="lazy"', false);
+    }
 }
