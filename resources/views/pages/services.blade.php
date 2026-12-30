@@ -32,7 +32,7 @@
         <div class="col-xl-12">
           <div class="sv-hero-thumb p-relative">
             <div class="sv-hero-thumb-box">
-              <img data-speed=".7" src="{{ asset('assets/img/inner-service/hero/hero-1.jpg') }}" alt="Web Wing digital services" />
+              <x-picture src="assets/img/inner-service/hero/hero-1.jpg" alt="Web Wing digital services" :eager="true" fetchpriority="high" data-speed=".7" />
             </div>
           </div>
         </div>
@@ -70,7 +70,7 @@
             <div class="col-xxl-3 col-xl-4 col-lg-4 col-md-6">
               <div class="tp-service-5-item tp_fade_anim space-{{ $loop->iteration }}">
                 <div class="tp-service-4-icon">
-                  <img src="{{ asset($featured->icon_path) }}" alt="{{ $featured->title }}" />
+                  <x-picture :src="$featured->icon_path" :alt="$featured->title" />
                 </div>
                 <div class="tp-service-4-content">
                   <h4 class="tp-service-4-title-sm tp-text-black">
@@ -95,7 +95,7 @@
           <div class="row g-0">
             <div class="col-xl-6 col-lg-6">
               <div class="sv-service-thumb">
-                <img src="{{ asset($service->image_path) }}" alt="{{ $service->title }}" />
+                <x-picture :src="$service->image_path" :alt="$service->title" />
               </div>
             </div>
             <div class="col-xl-6 col-lg-6">

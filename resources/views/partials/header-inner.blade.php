@@ -13,17 +13,17 @@
           <div class="tp-inner-header-logo tp-header-logo">
             @if ($isTransparent)
               <a class="ab-logo-1" href="{{ route('home') }}">
-                <img src="{{ asset('assets/img/logo/logo-white.png') }}" alt="{{ config('webwing.name') }}" />
+                <x-picture src="assets/img/logo/logo-white.png" :alt="config('webwing.name')" :eager="true" />
               </a>
               <a class="ab-logo-2" href="{{ route('home') }}">
-                <img src="{{ asset('assets/img/logo/logo.png') }}" alt="{{ config('webwing.name') }}" />
+                <x-picture src="assets/img/logo/logo.png" :alt="config('webwing.name')" :eager="true" />
               </a>
             @else
               <a class="logo-1" href="{{ route('home') }}">
-                <img src="{{ asset('assets/img/logo/logo.png') }}" alt="{{ config('webwing.name') }}" />
+                <x-picture src="assets/img/logo/logo.png" :alt="config('webwing.name')" :eager="true" />
               </a>
               <a class="logo-2" href="{{ route('home') }}">
-                <img src="{{ asset('assets/img/logo/logo-white.png') }}" alt="{{ config('webwing.name') }}" />
+                <x-picture src="assets/img/logo/logo-white.png" :alt="config('webwing.name')" :eager="true" />
               </a>
             @endif
           </div>

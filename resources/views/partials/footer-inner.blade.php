@@ -7,7 +7,7 @@
           <div class="tp-footer-2-widget footer-col-2-1">
             <div class="tp-footer-2-widget-logo">
               <a href="{{ route('home') }}">
-                <img src="{{ asset('assets/img/logo/logo-white.png') }}" alt="{{ config('webwing.name') }}" />
+                <x-picture src="assets/img/logo/logo-white.png" :alt="config('webwing.name')" />
               </a>
             </div>
             <div class="tp-footer-2-widget-text">

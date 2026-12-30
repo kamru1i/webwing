@@ -47,7 +47,7 @@
   <section class="ww-detail-media pb-80">
     <div class="container container-1480">
       <div class="ww-cover-frame">
-        <img src="{{ asset($service->image_path) }}" alt="{{ $service->title }}" />
+        <x-picture :src="$service->image_path" :alt="$service->title" :eager="true" fetchpriority="high" />
       </div>
     </div>
   </section>

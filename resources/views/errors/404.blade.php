@@ -17,7 +17,7 @@
       <div class="row justify-content-center">
         <div class="col-xl-8 text-center">
           <div class="ww-error-thumb">
-            <img src="{{ asset('assets/img/error/error.png') }}" alt="404 Page Not Found" />
+            <x-picture src="assets/img/error/error.png" alt="404 Page Not Found" :eager="true" />
           </div>
           <h1 class="ww-error-title">Page Not Found</h1>
           <p class="ww-error-text">

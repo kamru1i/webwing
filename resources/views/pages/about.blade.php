@@ -3,6 +3,10 @@
 @section('title', 'Web Wing. | About Us')
 @section('meta_description', 'Learn about Web Wing — a digital agency focused on web development, UI/UX design, digital marketing, and technology strategies that drive business growth.')
 
+@push('head')
+  <link rel="preload" as="image" href="{{ \App\Support\Media::bestUrl('assets/img/inner-about/hero/hero-1.jpg') }}" fetchpriority="high" />
+@endpush
+
 @section('header')
   @include('partials.header-inner', ['style' => 'transparent'])
 @endsection
@@ -15,7 +19,7 @@
   <!-- hero area start -->
   <div
     class="ab-inner-hero-area ab-inner-hero-bg p-relative"
-    data-background="{{ asset('assets/img/inner-about/hero/hero-1.jpg') }}"
+    data-background="{{ \App\Support\Media::bestUrl('assets/img/inner-about/hero/hero-1.jpg') }}"
   >
     <div class="breadcurmb-site d-none">
       <h6>About Us</h6>
@@ -67,13 +71,13 @@
         <div class="row align-items-end">
           <div class="col-xl-6 col-lg-6 col-md-6">
             <div class="ab-about-left-thumb">
-              <img data-speed=".7" src="{{ asset('assets/img/inner-about/about/about-1.jpg') }}" alt="Web Wing studio workspace" />
+              <x-picture src="assets/img/inner-about/about/about-1.jpg" alt="Web Wing studio workspace" data-speed=".7" />
             </div>
           </div>
           <div class="col-xl-6 col-lg-6 col-md-6">
             <div class="ab-about-right-thumb p-relative">
-              <img data-speed="1.1" class="inner-img z-index-5" src="{{ asset('assets/img/inner-about/about/about-3.jpg') }}" alt="Web Wing creative collaboration" />
-              <img data-speed="0.9" src="{{ asset('assets/img/inner-about/about/about-2.jpg') }}" alt="Web Wing engineering team" />
+              <x-picture src="assets/img/inner-about/about/about-3.jpg" alt="Web Wing creative collaboration" class="inner-img z-index-5" data-speed="1.1" />
+              <x-picture src="assets/img/inner-about/about/about-2.jpg" alt="Web Wing engineering team" data-speed="0.9" />
             </div>
           </div>
         </div>
@@ -101,7 +105,7 @@
                 <h4 class="ab-about-category-title">
                   Something <br /><span>WHAT WE DO</span>
                 </h4>
-                <img class="ab-about-shape-1 d-none d-md-block" src="{{ asset('assets/img/inner-about/about/shape-1.png') }}" alt="" />
+                <x-picture src="assets/img/inner-about/about/shape-1.png" alt="" class="ab-about-shape-1 d-none d-md-block" />
               </div>
             </div>
             <div class="col-xl-7 col-lg-7 col-md-8">

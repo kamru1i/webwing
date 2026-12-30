@@ -1,6 +1,6 @@
 <article class="ww-project-card" data-project-item data-category="{{ $project->category }}" data-search="{{ mb_strtolower($project->title.' '.$project->client_name.' '.$project->category.' '.$project->summary.' '.implode(' ', $project->tech_stack ?? [])) }}">
   <a href="{{ route('projects.show', $project->slug) }}" class="ww-project-card-media">
-    <img src="{{ asset($project->cover_image) }}" alt="{{ $project->title }}" />
+    <x-picture :src="$project->cover_image" :alt="$project->title" />
     <span class="ww-project-year">{{ $project->project_year }}</span>
   </a>
   <div class="ww-project-card-body">

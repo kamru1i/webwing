@@ -1,5 +1,10 @@
 /* Web Wing Laravel Polish & Interactive UI Enhancements */
 
+/* Prevent <picture> wrapper from affecting flex/grid/positioning layouts */
+picture.ww-picture {
+  display: contents;
+}
+
 /* Active navigation state */
 .tp-main-menu-content ul li.active > a {
   opacity: 1;

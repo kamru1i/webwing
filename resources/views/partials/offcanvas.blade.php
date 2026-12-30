@@ -4,8 +4,8 @@
     <div class="tp-offcanvas-top d-flex align-items-center justify-content-between">
       <div class="tp-offcanvas-logo">
         <a href="{{ route('home') }}">
-          <img class="logo-1" src="{{ asset('assets/img/logo/logo.png') }}" alt="{{ config('webwing.name') }}" />
-          <img class="logo-2" src="{{ asset('assets/img/logo/logo-white.png') }}" alt="{{ config('webwing.name') }}" />
+          <x-picture src="assets/img/logo/logo.png" :alt="config('webwing.name')" class="logo-1" />
+          <x-picture src="assets/img/logo/logo-white.png" :alt="config('webwing.name')" class="logo-2" />
         </a>
       </div>
       <div class="tp-offcanvas-close">

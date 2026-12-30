@@ -8,7 +8,7 @@
 @endsection
 
 @section('inner_bg_open')
-  <div class="inner-bg" data-background="{{ asset('assets/img/home/team/team-details-bg.png') }}">
+  <div class="inner-bg" data-background="{{ \App\Support\Media::bestUrl('assets/img/home/team/team-details-bg.png') }}">
 @endsection
 
 @section('footer')
@@ -161,7 +161,7 @@
         <div class="col-xl-10">
           <div
             class="cn-contactform-support-bg d-flex align-items-center justify-content-center"
-            data-background="{{ asset('assets/img/inner-contact/contact/contact-bg.png') }}"
+            data-background="{{ \App\Support\Media::bestUrl('assets/img/inner-contact/contact/contact-bg.png') }}"
           >
             <div class="cn-contactform-support-text text-center">
               <span>Reach out to us via the contact form or visit us directly—we’re here to help!</span>
@@ -181,8 +181,8 @@
           <div class="cn-contact-2-content mt-60 text-center">
             <h4 class="cn-contact-2-title">{{ config('webwing.city') }}</h4>
             <div class="cn-contact-2-thumb d-flex justify-content-center">
-              <img src="{{ asset('assets/img/inner-contact/contact/contact-3.jpg') }}" alt="Web Wing Leicester office" />
-              <img src="{{ asset('assets/img/inner-contact/contact/contact-4.jpg') }}" alt="Web Wing workspace" />
+              <x-picture src="assets/img/inner-contact/contact/contact-3.jpg" alt="Web Wing Leicester office" />
+              <x-picture src="assets/img/inner-contact/contact/contact-4.jpg" alt="Web Wing workspace" />
             </div>
             <div class="cn-contact-2-info-details">
               <a class="pb-15" href="{{ config('webwing.maps_url') }}" target="_blank" rel="noopener noreferrer">

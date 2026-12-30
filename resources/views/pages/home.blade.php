@@ -47,12 +47,12 @@
   <!-- gallery area start -->
   <div class="tp-gallery-area fix p-relative">
     <div class="tp-gallery-shape-1">
-      <img class="img-1" src="{{ asset('assets/img/home/gallery/gal-shape-1.png') }}" alt="" />
-      <img class="img-2" src="{{ asset('assets/img/home/gallery/gal-shape-dark-1.png') }}" alt="" />
+      <x-picture src="assets/img/home/gallery/gal-shape-1.png" alt="" class="img-1" />
+      <x-picture src="assets/img/home/gallery/gal-shape-dark-1.png" alt="" class="img-2" />
     </div>
     <div class="tp-gallery-shape-2">
-      <img class="img-1" src="{{ asset('assets/img/home/gallery/gal-shape-2.png') }}" alt="" />
-      <img class="img-2" src="{{ asset('assets/img/home/gallery/gal-shape-dark-2.png') }}" alt="" />
+      <x-picture src="assets/img/home/gallery/gal-shape-2.png" alt="" class="img-1" />
+      <x-picture src="assets/img/home/gallery/gal-shape-dark-2.png" alt="" class="img-2" />
     </div>
     <div class="container-fluid">
       <div class="row">
@@ -63,7 +63,7 @@
                 @foreach ($galleryImages as $image)
                   <div class="swiper-slide">
                     <div class="tp-gallery-item">
-                      <img src="{{ asset($image) }}" alt="Web Wing studio showcase" />
+                      <x-picture :src="$image" alt="Web Wing studio showcase" :eager="$loop->index < 5" />
                     </div>
                   </div>
                 @endforeach
@@ -104,7 +104,7 @@
       <div class="row align-items-center">
         <div class="col-xl-6 col-lg-6 col-md-4">
           <div class="tp-about-3-shape text-lg-end">
-            <img src="{{ asset('assets/img/home/about/ab-shape-img.png') }}" alt="" />
+            <x-picture src="assets/img/home/about/ab-shape-img.png" alt="" />
           </div>
         </div>
         <div class="col-xl-6 col-lg-6 col-md-8">
@@ -166,7 +166,7 @@
               <div class="row">
                 <div class="col-xl-4 col-lg-4 col-md-6">
                   <div class="tp-project-3-thumb pro-img-1">
-                    <img src="{{ asset($service->portfolio_image_1) }}" alt="{{ $service->title }}" />
+                    <x-picture :src="$service->portfolio_image_1" :alt="$service->title" />
                   </div>
                 </div>
                 <div class="col-xl-4 col-lg-4 col-md-12 order-1 order-lg-0">
@@ -185,7 +185,7 @@
                 </div>
                 <div class="col-xl-4 col-lg-4 col-md-6 order-0 order-lg-0">
                   <div class="tp-project-3-thumb pro-img-2">
-                    <img src="{{ asset($service->portfolio_image_2) }}" alt="{{ $service->title }} showcase" />
+                    <x-picture :src="$service->portfolio_image_2" :alt="$service->title.' showcase'" />
                   </div>
                 </div>
               </div>
@@ -214,7 +214,7 @@
         <div class="col-xl-9">
           <div class="tp-service-3-title-box mb-60 p-relative">
             <div class="tp-service-3-icon">
-              <img src="{{ asset('assets/img/home/service/sv-icon-1.png') }}" alt="" />
+              <x-picture src="assets/img/home/service/sv-icon-1.png" alt="" />
             </div>
             <span class="tp-section-subtitle-2 tp_fade_bottom">
               <span>
@@ -296,7 +296,7 @@
             Ready to elevate your digital presence? Let’s create something extraordinary together!
           </p>
           <div class="tp-cta-icon">
-            <img src="{{ asset('assets/img/home/cta/cta-1.png') }}" alt="" />
+            <x-picture src="assets/img/home/cta/cta-1.png" alt="" />
           </div>
           <div class="tp-cta-btn-box">
             <a class="tp-btn-zikzak p-relative" href="{{ route('contact.index') }}">

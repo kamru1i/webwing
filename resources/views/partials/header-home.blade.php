@@ -7,10 +7,10 @@
         <div class="col-xl-3 col-lg-6 col-md-6 col-6">
           <div class="tp-header-logo tp-header-3-logo">
             <a class="logo-1" href="{{ route('home') }}">
-              <img src="{{ asset('assets/img/logo/logo.png') }}" alt="{{ config('webwing.name') }}" />
+              <x-picture src="assets/img/logo/logo.png" :alt="config('webwing.name')" :eager="true" />
             </a>
             <a class="logo-2" href="{{ route('home') }}">
-              <img src="{{ asset('assets/img/logo/logo-white.png') }}" alt="{{ config('webwing.name') }}" />
+              <x-picture src="assets/img/logo/logo-white.png" :alt="config('webwing.name')" :eager="true" />
             </a>
           </div>
         </div>

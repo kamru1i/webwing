@@ -53,7 +53,7 @@
   <section class="pb-60">
     <div class="container container-1480">
       <div class="ww-cover-frame">
-        <img src="{{ asset($project->cover_image) }}" alt="{{ $project->title }}" />
+        <x-picture :src="$project->cover_image" :alt="$project->title" :eager="true" fetchpriority="high" />
       </div>
     </div>
   </section>
@@ -109,7 +109,7 @@
           @foreach ($project->gallery_images as $image)
             <div class="col-md-6">
               <div class="ww-gallery-frame">
-                <img src="{{ asset($image) }}" alt="{{ $project->title }} visual {{ $loop->iteration }}" />
+                <x-picture :src="$image" :alt="$project->title.' visual '.$loop->iteration" />
               </div>
             </div>
           @endforeach

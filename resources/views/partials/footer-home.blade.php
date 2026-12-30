@@ -53,7 +53,7 @@
             <div class="tp-footer-3-logo-box">
               <p class="mb-100">{{ config('webwing.tagline') }}</p>
               <a class="tp-footer-3-logo p-relative" href="{{ route('home') }}">
-                <img src="{{ asset('assets/img/logo/logo-white.png') }}" alt="{{ config('webwing.name') }}" />
+                <x-picture src="assets/img/logo/logo-white.png" :alt="config('webwing.name')" />
               </a>
               <p class="tp-footer-3-copyright">
                 {{ date('Y') }} © {{ config('webwing.name') }} <br />

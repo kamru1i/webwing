@@ -8,7 +8,7 @@
 @endsection
 
 @section('inner_bg_open')
-  <div class="inner-bg" data-background="{{ asset('assets/img/home/team/team-details-bg.png') }}">
+  <div class="inner-bg" data-background="{{ \App\Support\Media::bestUrl('assets/img/home/team/team-details-bg.png') }}">
 @endsection
 
 @section('footer')
@@ -129,7 +129,7 @@
               <p>Clear, concise answers to help you understand our services better.</p>
             </div>
             <div class="fq-faq-sidebar-thumb">
-              <img class="w-100" src="{{ asset('assets/img/inner-faq/faq/banner-faq.jpg') }}" alt="Web Wing FAQ support" />
+              <x-picture src="assets/img/inner-faq/faq/banner-faq.jpg" alt="Web Wing FAQ support" class="w-100" />
             </div>
           </div>
         </div>
