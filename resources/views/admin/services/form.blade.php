@@ -72,6 +72,7 @@
         </div>
         <div class="col-md-6 d-flex align-items-end">
           <div class="form-check mb-2">
+            <input type="hidden" name="is_featured" value="0" />
             <input id="is_featured" name="is_featured" type="checkbox" value="1" class="form-check-input" @checked(old('is_featured', $service->is_featured)) />
             <label for="is_featured" class="form-check-label small fw-semibold">Show in Services Overview Grid (Featured)</label>
           </div>
@@ -83,6 +84,14 @@
         <div class="col-md-6">
           <label for="icon_path" class="form-label fw-semibold small">Icon Path</label>
           <input id="icon_path" name="icon_path" type="text" class="form-control" value="{{ old('icon_path', $service->icon_path ?: 'assets/img/home/service/service-icon-1.png') }}" />
+        </div>
+        <div class="col-md-6">
+          <label for="portfolio_image_1" class="form-label fw-semibold small">Portfolio Image 1 Path</label>
+          <input id="portfolio_image_1" name="portfolio_image_1" type="text" class="form-control" value="{{ old('portfolio_image_1', $service->portfolio_image_1 ?: 'assets/img/home/portfolio/port-1.jpg') }}" />
+        </div>
+        <div class="col-md-6">
+          <label for="portfolio_image_2" class="form-label fw-semibold small">Portfolio Image 2 Path</label>
+          <input id="portfolio_image_2" name="portfolio_image_2" type="text" class="form-control" value="{{ old('portfolio_image_2', $service->portfolio_image_2 ?: 'assets/img/home/portfolio/port-2.jpg') }}" />
         </div>
       </div>
 

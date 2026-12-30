@@ -105,7 +105,7 @@ class ProjectController extends Controller
             'tech_stack_text' => ['nullable', 'string'],
             'cover_image' => ['required', 'string', 'max:255'],
             'gallery_images_text' => ['nullable', 'string'],
-            'live_url' => ['nullable', 'url', 'max:255'],
+            'live_url' => ['nullable', 'url:http,https', 'max:255'],
             'display_order' => ['nullable', 'integer', 'min:0', 'max:999'],
         ]);
 

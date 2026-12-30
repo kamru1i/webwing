@@ -27,22 +27,28 @@ class InquiryController extends Controller
         }
 
         if ($search !== '') {
-            $query->where(function ($q) use ($search): void {
-                $like = "%{$search}%";
-                $q->where('reference_code', 'like', $like)
-                    ->orWhere('name', 'like', $like)
-                    ->orWhere('email', 'like', $like)
-                    ->orWhere('service_interest', 'like', $like)
-                    ->orWhere('company', 'like', $like);
+            $escaped = addcslashes(mb_strtolower($search), '%_\\');
+            $like = "%{$escaped}%";
+            $query->where(function ($q) use ($like): void {
+                $q->whereRaw('LOWER(reference_code) LIKE ?', [$like])
+                    ->orWhereRaw('LOWER(name) LIKE ?', [$like])
+                    ->orWhereRaw('LOWER(email) LIKE ?', [$like])
+                    ->orWhereRaw('LOWER(COALESCE(service_interest, \'\')) LIKE ?', [$like])
+                    ->orWhereRaw('LOWER(COALESCE(company, \'\')) LIKE ?', [$like]);
             });
         }
 
+        $statusCounts = ContactMessage::query()
+            ->selectRaw('status, COUNT(*) as aggregate')
+            ->groupBy('status')
+            ->pluck('aggregate', 'status');
+
         $counts = [
-            'all' => ContactMessage::query()->count(),
-            'new' => ContactMessage::query()->where('status', 'new')->count(),
-            'in_review' => ContactMessage::query()->where('status', 'in_review')->count(),
-            'replied' => ContactMessage::query()->where('status', 'replied')->count(),
-            'archived' => ContactMessage::query()->where('status', 'archived')->count(),
+            'all' => (int) $statusCounts->sum(),
+            'new' => (int) ($statusCounts['new'] ?? 0),
+            'in_review' => (int) ($statusCounts['in_review'] ?? 0),
+            'replied' => (int) ($statusCounts['replied'] ?? 0),
+            'archived' => (int) ($statusCounts['archived'] ?? 0),
         ];
 
         return view('admin.inquiries.index', [

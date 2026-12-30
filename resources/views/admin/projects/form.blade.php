@@ -95,10 +95,12 @@
         </div>
         <div class="col-12 d-flex flex-wrap gap-4 pt-2">
           <div class="form-check">
+            <input type="hidden" name="is_published" value="0" />
             <input id="is_published" name="is_published" type="checkbox" value="1" class="form-check-input" @checked(old('is_published', $project->is_published)) />
             <label for="is_published" class="form-check-label small fw-semibold">Published on live site</label>
           </div>
           <div class="form-check">
+            <input type="hidden" name="is_featured" value="0" />
             <input id="is_featured" name="is_featured" type="checkbox" value="1" class="form-check-input" @checked(old('is_featured', $project->is_featured)) />
             <label for="is_featured" class="form-check-label small fw-semibold">Featured case study</label>
           </div>

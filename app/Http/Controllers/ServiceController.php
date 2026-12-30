@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Faq;
 use App\Models\Service;
 use Illuminate\View\View;
 
@@ -30,16 +29,9 @@ class ServiceController extends Controller
             ->whereKeyNot($service->id)
             ->get();
 
-        $faqs = Faq::query()
-            ->published()
-            ->ordered()
-            ->take(4)
-            ->get();
-
         return view('pages.service-show', [
             'service' => $service,
             'otherServices' => $otherServices,
-            'faqs' => $faqs,
         ]);
     }
 }

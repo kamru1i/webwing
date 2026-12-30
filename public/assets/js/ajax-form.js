@@ -2,6 +2,12 @@ $(function () {
 	var csrfToken = $('meta[name="csrf-token"]').attr('content');
 
 	function extractErrorMessage(xhr, fallback) {
+		if (xhr.status === 419) {
+			return 'Your session expired. Please refresh the page and try again.';
+		}
+		if (xhr.status === 429) {
+			return 'Too many requests. Please wait a minute and try again.';
+		}
 		var json = xhr.responseJSON;
 		if (json) {
 			if (json.errors) {

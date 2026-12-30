@@ -162,7 +162,7 @@
       var filterButtons = document.querySelectorAll('[data-faq-category]');
       var items = document.querySelectorAll('[data-faq-item]');
       var emptyState = document.getElementById('faq-empty-state');
-      var activeCategory = '{{ e($selectedCategory) }}';
+      var activeCategory = @js($selectedCategory);
 
       if (!searchInput || !items.length) {
         return;
@@ -205,6 +205,8 @@
           applyFilters();
         });
       });
+
+      applyFilters();
     })();
   </script>
 @endpush

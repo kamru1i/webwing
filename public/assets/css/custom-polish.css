@@ -77,6 +77,11 @@
   float: none;
 }
 
+.cn-contactform-input select option {
+  background-color: #1e1e20;
+  color: #ffffff;
+}
+
 .cn-contactform-input .nice-select::after {
   border-bottom-color: rgba(255, 255, 255, 0.7);
   border-right-color: rgba(255, 255, 255, 0.7);

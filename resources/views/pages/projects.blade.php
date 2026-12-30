@@ -98,7 +98,7 @@
       var filterButtons = document.querySelectorAll('[data-project-category]');
       var cols = document.querySelectorAll('[data-project-col]');
       var emptyState = document.getElementById('projects-empty-state');
-      var activeCategory = '{{ e($selectedCategory) }}';
+      var activeCategory = @js($selectedCategory);
 
       if (!cols.length) {
         return;

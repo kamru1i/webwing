@@ -18,10 +18,11 @@ class SubscriberController extends Controller
         $query = NewsletterSubscriber::query()->latest('subscribed_at');
 
         if ($search !== '') {
-            $like = "%{$search}%";
+            $escaped = addcslashes(mb_strtolower($search), '%_\\');
+            $like = "%{$escaped}%";
             $query->where(function ($q) use ($like): void {
-                $q->where('email', 'like', $like)
-                    ->orWhere('source_page', 'like', $like);
+                $q->whereRaw('LOWER(email) LIKE ?', [$like])
+                    ->orWhereRaw('LOWER(COALESCE(source_page, \'\')) LIKE ?', [$like]);
             });
         }
 

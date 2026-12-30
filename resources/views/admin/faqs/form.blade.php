@@ -34,6 +34,7 @@
         </div>
         <div class="col-md-4 d-flex align-items-end">
           <div class="form-check mb-2">
+            <input type="hidden" name="is_published" value="0" />
             <input id="is_published" name="is_published" type="checkbox" value="1" class="form-check-input" @checked(old('is_published', $faq->is_published)) />
             <label for="is_published" class="form-check-label small fw-semibold">Published on FAQ page</label>
           </div>

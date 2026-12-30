@@ -2,6 +2,7 @@
 
 @section('title', 'Web Wing. | '.$service->title)
 @section('meta_description', $service->short_description)
+@section('og_image', asset($service->image_path))
 
 @section('header')
   @include('partials.header-inner', ['style' => 'style-2'])

@@ -113,7 +113,7 @@
                     </div>
                     <div class="sv-service-list">
                       <ul>
-                        @foreach ($service->features as $feature)
+                        @foreach ($service->features ?? [] as $feature)
                           <li>{{ $feature }}</li>
                         @endforeach
                       </ul>
