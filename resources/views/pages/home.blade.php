@@ -200,7 +200,16 @@
   <!-- video area start -->
   <div class="tp-video-3-area">
     <div class="tp-video-3-wrap p-relative">
-      <video data-speed=".7" class="play-video" loop muted autoplay playsinline>
+      <video
+        data-speed=".7"
+        class="play-video"
+        loop
+        muted
+        playsinline
+        preload="none"
+        poster="{{ asset('assets/video/office-work-poster.webp') }}"
+        data-lazy-video
+      >
         <source src="{{ asset('assets/video/office-work.mp4') }}" type="video/mp4" />
       </video>
     </div>
@@ -318,3 +327,31 @@
   </div>
   <!-- cta area end -->
 @endsection
+
+@push('scripts')
+  <script>
+    (function () {
+      var video = document.querySelector('[data-lazy-video]');
+      if (!video) {
+        return;
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        video.play().catch(function () {});
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            video.play().catch(function () {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { rootMargin: '300px 0px' });
+
+      observer.observe(video);
+    })();
+  </script>
+@endpush
