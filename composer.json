@@ -1,13 +1,13 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "kamru1i/webwing",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "Web Wing — Full-stack Laravel 13 digital agency platform with dynamic case studies, admin console, and Supabase PostgreSQL support.",
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
-        "php": "^8.3",
-        "laravel/framework": "^13.17",
+        "php": "^8.4",
+        "laravel/framework": "^13.50",
         "laravel/tinker": "^3.0"
     },
     "require-dev": {
@@ -17,7 +17,7 @@
         "laravel/pint": "^1.27",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
-        "phpunit/phpunit": "^12.5.12"
+        "phpunit/phpunit": "^13.5"
     },
     "autoload": {
         "psr-4": {
