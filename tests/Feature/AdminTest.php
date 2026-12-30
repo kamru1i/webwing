@@ -205,4 +205,93 @@ class AdminTest extends TestCase
         $this->assertStringContainsString('lead@example.com', $csv);
         $this->assertStringContainsString("'=SUM(1,1)", $csv);
     }
+
+    public function test_admin_search_is_case_insensitive_for_inquiries_and_subscribers(): void
+    {
+        $admin = User::query()->where('is_admin', true)->firstOrFail();
+
+        ContactMessage::query()->create([
+            'reference_code' => 'WW-2026-4321',
+            'name' => 'Sarah Jenkins',
+            'email' => 'Sarah.Jenkins@Example.com',
+            'company' => 'BrightStudio Ltd',
+            'service_interest' => 'Web Development',
+            'message' => 'We would like to discuss a redesign.',
+            'status' => 'new',
+        ]);
+
+        NewsletterSubscriber::query()->create([
+            'email' => 'LeadUser@Example.com',
+            'source_page' => 'About',
+            'subscribed_at' => now(),
+        ]);
+
+        $this->actingAs($admin)
+            ->get('/admin/inquiries?q=sarah')
+            ->assertOk()
+            ->assertSee('WW-2026-4321', false);
+
+        $this->actingAs($admin)
+            ->get('/admin/inquiries?q=BRIGHTSTUDIO')
+            ->assertOk()
+            ->assertSee('Sarah Jenkins', false);
+
+        $this->actingAs($admin)
+            ->get('/admin/subscribers?q=leaduser')
+            ->assertOk()
+            ->assertSee('LeadUser@Example.com', false);
+    }
+
+    public function test_updating_service_without_portfolio_images_preserves_existing_images(): void
+    {
+        $admin = User::query()->where('is_admin', true)->firstOrFail();
+
+        $service = Service::query()->create([
+            'title' => 'Cloud Ops',
+            'slug' => 'cloud-ops',
+            'subtitle' => 'Reliable cloud infrastructure',
+            'short_description' => 'Managed cloud operations.',
+            'description' => 'End-to-end deployment automation and observability.',
+            'features' => ['CI/CD pipelines'],
+            'icon_path' => 'assets/img/home/service/service-icon-4.png',
+            'image_path' => 'assets/img/inner-service/service/service-4.jpg',
+            'portfolio_image_1' => 'assets/img/home/portfolio/port-7.jpg',
+            'portfolio_image_2' => 'assets/img/home/portfolio/port-8.jpg',
+            'accent_color_class' => 'color-3',
+            'display_order' => 6,
+            'is_featured' => false,
+        ]);
+
+        $this->actingAs($admin)->put("/admin/services/{$service->id}", [
+            'title' => 'Cloud Engineering',
+            'slug' => 'cloud-ops',
+            'subtitle' => 'Updated subtitle',
+            'short_description' => 'Updated short desc.',
+            'description' => 'Updated full description.',
+            'features_text' => 'Kubernetes & CI/CD',
+            'accent_color_class' => 'color-3',
+            'display_order' => 6,
+        ])->assertRedirect(route('admin.services.index'));
+
+        $this->assertDatabaseHas('services', [
+            'id' => $service->id,
+            'title' => 'Cloud Engineering',
+            'portfolio_image_1' => 'assets/img/home/portfolio/port-7.jpg',
+            'portfolio_image_2' => 'assets/img/home/portfolio/port-8.jpg',
+            'image_path' => 'assets/img/inner-service/service/service-4.jpg',
+            'icon_path' => 'assets/img/home/service/service-icon-4.png',
+        ]);
+    }
+
+    public function test_demo_login_can_be_disabled_via_config(): void
+    {
+        config(['webwing.demo_admin_enabled' => false]);
+
+        $this->get('/admin/login')
+            ->assertOk()
+            ->assertDontSee('Enter Demo Admin Dashboard', false);
+
+        $this->post('/admin/demo-login')->assertForbidden();
+        $this->assertGuest();
+    }
 }

@@ -21,7 +21,7 @@ A full-stack **Laravel 13** digital agency platform upgraded from a legacy stati
   - Full CRUD CMS for **Case Studies**, **Services**, and **FAQs**
   - Newsletter subscriber management & **formula-safe CSV export**
 - **Validated AJAX Contact & Newsletter Workflows:** Replaced legacy `assets/mail.php` with `FormRequest` validation, CSRF tokens, rate limiting (`throttle:5,1` / `throttle:10,1`), honeypot spam protection, unique `WW-YYYY-XXXX` reference IDs, and optional SMTP notifications via `ContactMessageReceived` Mailable.
-- **SEO & Quality Engineering:** Clean `lang="en"` markup, active navigation state, Open Graph/Twitter cards, JSON-LD `Organization` schema, expanded dynamic `/sitemap.xml`, branded `404` page, **Supabase PostgreSQL RLS** schema, **24 automated PHPUnit tests**, and GitHub Actions CI.
+- **SEO & Quality Engineering:** Clean `lang="en"` markup, active navigation state, Open Graph/Twitter cards, JSON-LD `Organization` schema, expanded dynamic `/sitemap.xml`, branded `404` page, security headers middleware (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`), **Supabase PostgreSQL RLS** schema, **29 automated PHPUnit 13 tests**, Laravel Pint code-style enforcement, and GitHub Actions CI.
 
 ---
 
@@ -29,11 +29,11 @@ A full-stack **Laravel 13** digital agency platform upgraded from a legacy stati
 
 | Layer | Technology |
 | --- | --- |
-| Backend | Laravel 13 (`^13.17`), PHP 8.5 (local & Vercel), PHP 8.4 (CI) |
-| Frontend | Blade Templates, Bootstrap 5, GSAP, Three.js, Swiper, jQuery AJAX |
+| Backend | Laravel 13 (`^13.50`), PHP 8.5 (local, Vercel & CI) |
+| Frontend | Blade Templates, Bootstrap 5, GSAP, Three.js, Swiper, jQuery AJAX (Vite `8.4` / Tailwind `4.3` toolchain) |
 | Database | **Supabase PostgreSQL 17** (`pgsql`, RLS enabled) · SQLite local dev & zero-config fallback |
-| Auth & Security | Laravel Session Auth (encrypted cookies on Vercel), `EnsureAdmin` middleware, CSRF, Honeypot, Rate Limiting |
-| Testing & CI | PHPUnit 12, GitHub Actions |
+| Auth & Security | Laravel Session Auth (encrypted cookies on Vercel), `EnsureAdmin` middleware, `SecurityHeaders` middleware, CSRF, Honeypot, Rate Limiting, `DEMO_ADMIN_ENABLED` toggle |
+| Testing & CI | PHPUnit `13.5`, Laravel Pint, GitHub Actions (PHP 8.5) |
 | Hosting | Vercel (`vercel-php@0.9.0` serverless entrypoint + CDN static assets) |
 
 ---

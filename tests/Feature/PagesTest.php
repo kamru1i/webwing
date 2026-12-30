@@ -133,4 +133,24 @@ class PagesTest extends TestCase
         $response->assertSee('error.png', false);
         $response->assertSee('Back to Home', false);
     }
+
+    public function test_responses_include_security_headers(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+        $response->assertHeader('X-Content-Type-Options', 'nosniff');
+        $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+        $response->assertHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    }
+
+    public function test_faq_page_keeps_all_published_items_when_category_query_is_passed(): void
+    {
+        $response = $this->get('/faq?category=Development');
+
+        $response->assertOk();
+        $response->assertSee('Do you offer custom solutions?', false);
+        $response->assertSee('What services do you offer?', false);
+    }
 }
